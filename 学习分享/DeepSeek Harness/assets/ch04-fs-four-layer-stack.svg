@@ -1,0 +1,59 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#57534e"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4d6bfe"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#fafaf7"/>
+
+  <text x="480" y="36" fill="#1c1917" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">文件系统四层栈 —— 单向依赖，层间靠事件通信</text>
+
+  <!-- Layer 4: tool -->
+  <rect x="120" y="60" width="720" height="76" rx="8" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.3"/>
+  <rect x="136" y="74" width="170" height="16" rx="2" fill="rgba(77,107,254,0.10)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="221" y="86" fill="#4d6bfe" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">工具 / 执行器</text>
+  <text x="160" y="110" fill="#1c1917" font-size="13" font-weight="600" font-family="'Geist', sans-serif">dsh-tool-fs</text>
+  <text x="160" y="126" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">面向模型的 read/write/edit schema · 通过 ctx.fs 读写 · 分派 fs/* 事件</text>
+
+  <line x1="480" y1="136" x2="480" y2="160" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: policy -->
+  <rect x="120" y="164" width="720" height="70" rx="8" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.3"/>
+  <rect x="136" y="178" width="170" height="16" rx="2" fill="rgba(77,107,254,0.10)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="221" y="190" fill="#4d6bfe" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">政策（无服务！）</text>
+  <text x="160" y="210" fill="#1c1917" font-size="13" font-weight="600" font-family="'Geist', sans-serif">dsh-fs-observation-policy</text>
+  <text x="160" y="226" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">已观察状态 · 编辑前读取 · 版本防护 —— 通过 fs/write-intent 事件门禁</text>
+
+  <!-- policy listens to events, dashed arrow from tool -->
+  <line x1="600" y1="136" x2="700" y2="160" stroke="#4d6bfe" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrowBlue)"/>
+  <text x="702" y="150" fill="#4d6bfe" font-size="8" font-family="'Geist Mono', monospace">fs/* 事件</text>
+
+  <line x1="480" y1="234" x2="480" y2="258" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: definition -->
+  <rect x="120" y="262" width="720" height="70" rx="8" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.3"/>
+  <rect x="136" y="276" width="170" height="16" rx="2" fill="rgba(77,107,254,0.10)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="221" y="288" fill="#4d6bfe" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">提供方约定（Service Definition）</text>
+  <text x="160" y="308" fill="#1c1917" font-size="13" font-weight="600" font-family="'Geist', sans-serif">dsh-fs · ctx.fs</text>
+  <text x="160" y="324" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">12 个原语（readText/writeText/editText/…）· 结构化错误码（FS_*）· 只依赖 cordis</text>
+
+  <line x1="480" y1="332" x2="480" y2="356" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Layer 1: providers, two boxes -->
+  <rect x="120" y="360" width="720" height="110" rx="8" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.3"/>
+  <rect x="136" y="374" width="170" height="16" rx="2" fill="rgba(77,107,254,0.10)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="221" y="386" fill="#4d6bfe" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">提供方（Provider）</text>
+
+  <rect x="150" y="398" width="330" height="58" rx="6" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="1"/>
+  <text x="166" y="420" fill="#1c1917" font-size="12" font-weight="600" font-family="'Geist', sans-serif">dsh-fs-local</text>
+  <text x="166" y="438" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">宿主文件系统实现</text>
+  <text x="166" y="452" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif" font-style="italic">本机默认</text>
+
+  <rect x="500" y="398" width="320" height="58" rx="6" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="1"/>
+  <text x="516" y="420" fill="#1c1917" font-size="12" font-weight="600" font-family="'Geist', sans-serif">dsh-fs-sandbox</text>
+  <text x="516" y="438" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">沙箱围栏实现（第 10 章）</text>
+  <text x="516" y="452" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif" font-style="italic">换提供方 = 改配置，上层不动</text>
+</svg>

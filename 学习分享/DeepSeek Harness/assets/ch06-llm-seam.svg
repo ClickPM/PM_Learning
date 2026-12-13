@@ -1,0 +1,57 @@
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#57534e"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4d6bfe"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" fill="#fafaf7"/>
+
+  <text x="480" y="36" fill="#1c1917" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">LLM seam —— 抽象词汇 + 可换适配器 + 配置即 provider</text>
+
+  <!-- middle: ctx.llm -->
+  <rect x="330" y="70" width="300" height="90" rx="10" fill="rgba(77,107,254,0.08)" stroke="#4d6bfe" stroke-width="1.5"/>
+  <text x="480" y="98" fill="#1c1917" font-size="14" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ctx.llm · dsh-llm</text>
+  <text x="480" y="120" fill="#57534e" font-size="9" font-family="'Geist', sans-serif" text-anchor="middle">provider 中立词汇：消息 · 内容块</text>
+  <text x="480" y="136" fill="#57534e" font-size="9" font-family="'Geist', sans-serif" text-anchor="middle">call-config · attribution · api-key 校验</text>
+  <text x="480" y="152" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif" text-anchor="middle" font-style="italic">只定义词汇，不实现任何 provider</text>
+
+  <!-- left: adapters -->
+  <rect x="40" y="190" width="280" height="100" rx="10" fill="#ffffff" stroke="rgba(28,25,23,0.30)" stroke-width="1"/>
+  <text x="56" y="214" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">适配器（实现）</text>
+  <text x="56" y="238" fill="#1c1917" font-size="12" font-weight="600">dsh-llm-deepseek</text>
+  <text x="56" y="256" fill="#57534e" font-size="9">官方 DeepSeek chat-completions</text>
+  <text x="56" y="276" fill="#a8a29e" font-size="8" font-style="italic">本机未启用</text>
+  <line x1="320" y1="240" x2="382" y2="240" stroke="#4d6bfe" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrowBlue)"/>
+
+  <rect x="40" y="306" width="280" height="100" rx="10" fill="#ffffff" stroke="#4d6bfe" stroke-width="1.4"/>
+  <text x="56" y="330" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">适配器（实现）</text>
+  <text x="56" y="354" fill="#1c1917" font-size="12" font-weight="600">dsh-llm-pi-ai ★本机</text>
+  <text x="56" y="372" fill="#57534e" font-size="9">包一层 pi-ai（第三方多 provider SDK）</text>
+  <text x="56" y="390" fill="#a8a29e" font-size="8" font-style="italic">设计验证孪生 · README 32 KB 全库最大</text>
+  <line x1="320" y1="356" x2="382" y2="356" stroke="#4d6bfe" stroke-width="1.4" marker-end="url(#arrowBlue)"/>
+
+  <!-- right: config -->
+  <rect x="640" y="190" width="280" height="216" rx="10" fill="#ffffff" stroke="rgba(28,25,23,0.30)" stroke-width="1"/>
+  <text x="656" y="214" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">配置 · settings.yaml</text>
+  <text x="656" y="238" fill="#1c1917" font-size="11" font-family="'Geist Mono', monospace">providers:</text>
+  <text x="656" y="256" fill="#1c1917" font-size="10" font-family="'Geist Mono', monospace">  relay-gateway:</text>
+  <text x="656" y="272" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace">    baseURL: https://relay.example.com/v1</text>
+  <text x="656" y="288" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace">    api: openai-completions</text>
+  <text x="656" y="304" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace">    models: claude-opus-5 …</text>
+  <text x="656" y="320" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace">    apiKeyEnv: PI_DSH_KEY_*</text>
+  <text x="656" y="344" fill="#a8a29e" font-size="8" font-style="italic">一个 provider = baseURL + api + models + 密钥引用</text>
+  <text x="656" y="362" fill="#a8a29e" font-size="8" font-style="italic">密钥不落配置，走 ctx.credentials</text>
+  <text x="656" y="380" fill="#57534e" font-size="9">默认模型：agent-default-model</text>
+  <text x="656" y="396" fill="#57534e" font-size="9">会话中 /model 随时切换</text>
+
+  <!-- top right: request header -->
+  <rect x="640" y="70" width="280" height="96" rx="10" fill="rgba(28,25,23,0.04)" stroke="rgba(28,25,23,0.25)" stroke-width="1"/>
+  <text x="656" y="92" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">request/header 事件（每 step 落账）</text>
+  <text x="656" y="112" fill="#1c1917" font-size="10" font-family="'Geist Mono', monospace">config + adapterDefaults</text>
+  <text x="656" y="128" fill="#1c1917" font-size="10" font-family="'Geist Mono', monospace">+ system（9927 字符）</text>
+  <text x="656" y="144" fill="#1c1917" font-size="10" font-family="'Geist Mono', monospace">+ tools（27 个 schema）</text>
+  <text x="656" y="160" fill="#a8a29e" font-size="8" font-style="italic">可离线重建：canonicalHeader / headerEquals</text>
+</svg>

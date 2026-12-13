@@ -1,0 +1,27 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Obsidian workspace state (user-local)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/types.json
+
+# Local agent / tooling state
+.claude/settings.local.json
+.mcp.json
+.sessions/
+
+# Python / Node runtimes
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Windows reserved device names (Git Bash redirection footguns)
+nul
+[Nn][Uu][Ll].*
+con
+prn
+aux

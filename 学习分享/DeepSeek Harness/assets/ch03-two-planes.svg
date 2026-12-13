@@ -1,0 +1,80 @@
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#57534e"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4d6bfe"/>
+    </marker>
+  </defs>
+  <rect width="960" height="460" fill="#fafaf7"/>
+
+  <!-- Left: host plane -->
+  <rect x="60" y="50" width="400" height="360" rx="10" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.4"/>
+  <rect x="76" y="64" width="190" height="18" rx="2" fill="rgba(77,107,254,0.12)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="171" y="77" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HOST 平面 · 进程级</text>
+  <text x="90" y="102" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">生命周期：启动 → 退出（profile 配置树决定）</text>
+
+  <rect x="90" y="116" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="106" y="133" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">webserver / apiproxy / typert</text>
+  <text x="106" y="148" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">Web 宿主 · Remote 分发</text>
+
+  <rect x="90" y="164" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="106" y="181" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">storage / settings / credentials</text>
+  <text x="106" y="196" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">存储 · 配置 · 凭据</text>
+
+  <rect x="90" y="212" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="106" y="229" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">sandbox 后端 / llm 适配器</text>
+  <text x="106" y="244" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">沙箱 · 模型接入</text>
+
+  <rect x="90" y="260" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="106" y="277" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">session-persistence / projection-cache</text>
+  <text x="106" y="292" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">会话落盘 · 投影缓存</text>
+
+  <rect x="90" y="308" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="106" y="325" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">34 个 dsh-client-ui-*</text>
+  <text x="106" y="340" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">Web 前端 UI</text>
+
+  <rect x="90" y="356" width="340" height="40" rx="5" fill="rgba(28,25,23,0.06)" stroke="rgba(28,25,23,0.30)" stroke-width="0.9"/>
+  <text x="106" y="373" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">agent-presets（装配器）</text>
+  <text x="106" y="388" fill="#57534e" font-size="8" font-family="'Geist', sans-serif">← 唯一衔接两个平面的插件</text>
+
+  <!-- Right: agent plane -->
+  <rect x="500" y="50" width="400" height="360" rx="10" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.4"/>
+  <rect x="516" y="64" width="190" height="18" rx="2" fill="rgba(77,107,254,0.12)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="611" y="77" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">AGENT 平面 · 会话级</text>
+  <text x="530" y="102" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">生命周期：每个会话一套（由 agent preset 决定）</text>
+
+  <rect x="530" y="116" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="546" y="133" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">tool-pwsh / tool-fs / tool-fs-search</text>
+  <text x="546" y="148" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">模型可见的工具</text>
+
+  <rect x="530" y="164" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="546" y="181" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">agent-instructions（AGENTS.md）</text>
+  <text x="546" y="196" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">工作区指令加载</text>
+
+  <rect x="530" y="212" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="546" y="229" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">compaction / plan-mode / goal</text>
+  <text x="546" y="244" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">压缩 · 计划 · 目标</text>
+
+  <rect x="530" y="260" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="546" y="277" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">subagent / workflow / ralph</text>
+  <text x="546" y="292" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">委派与编排</text>
+
+  <rect x="530" y="308" width="340" height="40" rx="5" fill="#ffffff" stroke="rgba(28,25,23,0.25)" stroke-width="0.9"/>
+  <text x="546" y="325" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">tool-todo / tool-web / tool-goal</text>
+  <text x="546" y="340" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif">其余模型可见工具</text>
+
+  <rect x="530" y="356" width="340" height="40" rx="5" fill="rgba(28,25,23,0.06)" stroke="rgba(28,25,23,0.30)" stroke-width="0.9"/>
+  <text x="546" y="373" fill="#1c1917" font-size="11" font-family="'Geist', sans-serif">python-workdir-guard 等 toolbelt 守护</text>
+  <text x="546" y="388" fill="#57534e" font-size="8" font-family="'Geist', sans-serif">← 随 preset 装载</text>
+
+  <!-- Center arrow -->
+  <line x1="460" y1="230" x2="500" y2="230" stroke="#4d6bfe" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <text x="480" y="218" fill="#4d6bfe" font-size="9" font-family="'Geist', sans-serif" text-anchor="middle" font-weight="600">preset 装配</text>
+  <text x="480" y="256" fill="#57534e" font-size="8" font-family="'Geist', sans-serif" text-anchor="middle">web-app 禁掉的 24 行<br/>由 preset 每会话补回</text>
+
+  <!-- Bottom warning -->
+  <rect x="150" y="430" width="660" height="0" fill="none"/>
+  <text x="480" y="440" fill="#a8a29e" font-size="9" font-family="'Geist', sans-serif" text-anchor="middle">查任何能力都要看两处 —— 只看 profile 配置或只看 preset 都会得出错误结论</text>
+</svg>

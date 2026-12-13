@@ -1,0 +1,52 @@
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#57534e"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4d6bfe"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" fill="#fafaf7"/>
+
+  <text x="480" y="36" fill="#1c1917" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">四种多 agent 机制 —— 怎么选</text>
+
+  <g font-family="'Geist', sans-serif">
+    <!-- spawn -->
+    <rect x="60" y="70" width="420" height="130" rx="10" fill="#ffffff" stroke="#4d6bfe" stroke-width="1.3"/>
+    <text x="80" y="96" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.08em">SUBAGENT · SPAWN</text>
+    <text x="80" y="120" fill="#1c1917" font-size="14" font-weight="600">全新子 agent</text>
+    <text x="80" y="142" fill="#57534e" font-size="9">一次独立调研/任务，结果直接可用</text>
+    <text x="80" y="162" fill="#57534e" font-size="9">dsh-subagent-spawn-in-process</text>
+    <text x="80" y="182" fill="#a8a29e" font-size="8" font-style="italic">不继承父对话 · 委派深度落账防递归</text>
+
+    <!-- fork -->
+    <rect x="500" y="70" width="400" height="130" rx="10" fill="#ffffff" stroke="#4d6bfe" stroke-width="1.3"/>
+    <text x="520" y="96" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.08em">SUBAGENT · FORK</text>
+    <text x="520" y="120" fill="#1c1917" font-size="14" font-weight="600">继承日志前缀</text>
+    <text x="520" y="142" fill="#57534e" font-size="9">延续当前上下文的深度分析</text>
+    <text x="520" y="162" fill="#57534e" font-size="9">dsh-subagent-fork-in-process</text>
+    <text x="520" y="182" fill="#a8a29e" font-size="8" font-style="italic">以父会话已完成轮次为种子</text>
+
+    <!-- workflow -->
+    <rect x="60" y="220" width="420" height="130" rx="10" fill="#ffffff" stroke="#4d6bfe" stroke-width="1.3"/>
+    <text x="80" y="246" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.08em">WORKFLOW</text>
+    <text x="80" y="270" fill="#1c1917" font-size="14" font-weight="600">编排脚本（JS）</text>
+    <text x="80" y="292" fill="#57534e" font-size="9">多阶段扇出、批量处理、结构化结果</text>
+    <text x="80" y="312" fill="#57534e" font-size="9">worker 线程跑 · agent() 桥回 subagents</text>
+    <text x="80" y="332" fill="#a8a29e" font-size="8" font-style="italic">pipeline 无 barrier · parallel 有 barrier</text>
+
+    <!-- ralph + goal -->
+    <rect x="500" y="220" width="400" height="130" rx="10" fill="#ffffff" stroke="#4d6bfe" stroke-width="1.3"/>
+    <text x="520" y="246" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.08em">RALPH + GOAL</text>
+    <text x="520" y="270" fill="#1c1917" font-size="14" font-weight="600">迭代逼近 / 跨轮目标</text>
+    <text x="520" y="292" fill="#57534e" font-size="9">每轮全新 agent，工作区当长期记忆</text>
+    <text x="520" y="312" fill="#57534e" font-size="9">goal 事件溯源 · round-driver 竞态围栏</text>
+    <text x="520" y="332" fill="#a8a29e" font-size="8" font-style="italic">blocked 需连续 3 轮 · 可跨会话恢复</text>
+  </g>
+
+  <!-- bottom selector -->
+  <line x1="60" y1="380" x2="900" y2="380" stroke="rgba(28,25,23,0.12)" stroke-width="0.8"/>
+  <text x="60" y="400" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.10em">判据</text>
+  <text x="120" y="400" fill="#1c1917" font-size="10" font-family="'Geist', sans-serif">一次性委派 → spawn · 延续上下文 → fork · 确定性编排 → workflow · 不可预测迭代 → ralph · 跨轮状态 → goal</text>
+</svg>

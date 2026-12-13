@@ -1,0 +1,85 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#57534e"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4d6bfe"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#fafaf7"/>
+
+  <!-- Root Context -->
+  <rect x="330" y="40" width="300" height="64" rx="8" fill="rgba(77,107,254,0.10)" stroke="#4d6bfe" stroke-width="1.6"/>
+  <text x="480" y="70" fill="#1c1917" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Context（根容器）</text>
+  <text x="480" y="90" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">ctx.plugin() · ctx.fs · ctx.on() · Proxy 服务解析</text>
+
+  <line x1="400" y1="104" x2="400" y2="130" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="480" y1="104" x2="480" y2="130" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="560" y1="104" x2="560" y2="130" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Plugin fibers -->
+  <rect x="290" y="134" width="220" height="86" rx="6" fill="#ffffff" stroke="rgba(28,25,23,0.30)" stroke-width="1"/>
+  <text x="306" y="156" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PLUGIN</text>
+  <text x="306" y="178" fill="#1c1917" font-size="13" font-weight="600" font-family="'Geist', sans-serif">Plugin A（函数/类）</text>
+  <text x="306" y="196" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">拿到 ctx · 注册服务/监听器</text>
+  <text x="306" y="210" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif" font-style="italic">inject: ['counter'] 声明依赖</text>
+
+  <rect x="540" y="134" width="220" height="86" rx="6" fill="#ffffff" stroke="rgba(28,25,23,0.30)" stroke-width="1"/>
+  <text x="556" y="156" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">PLUGIN</text>
+  <text x="556" y="178" fill="#1c1917" font-size="13" font-weight="600" font-family="'Geist', sans-serif">Plugin B（类）</text>
+  <text x="556" y="196" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">Service 子类 · super(ctx,'name')</text>
+  <text x="556" y="210" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif" font-style="italic">构造即注册 · 卸载即注销</text>
+
+  <!-- Fiber labels -->
+  <text x="400" y="256" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">返回 Fiber（一次运行的生命周期）</text>
+
+  <!-- dispose -->
+  <line x1="480" y1="246" x2="480" y2="282" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="380" y="286" width="200" height="52" rx="6" fill="rgba(77,107,254,0.06)" stroke="#4d6bfe" stroke-width="1.1"/>
+  <text x="480" y="308" fill="#1c1917" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">ctx.fiber.dispose()</text>
+  <text x="480" y="326" fill="#57534e" font-size="9" font-family="'Geist', sans-serif" text-anchor="middle">逆序清理一切副作用（服务/监听器/effect）</text>
+
+  <!-- Right side: scope -->
+  <rect x="700" y="40" width="220" height="100" rx="8" fill="rgba(28,25,23,0.04)" stroke="rgba(28,25,23,0.25)" stroke-width="1"/>
+  <text x="716" y="62" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.06em">SCOPE · 作用域</text>
+  <text x="716" y="84" fill="#1c1917" font-size="12" font-weight="600" font-family="'Geist', sans-serif">extend() 派生子上下文</text>
+  <text x="716" y="102" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">isolate() 独立服务解析</text>
+  <text x="716" y="118" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">intercept() 注入配置</text>
+  <text x="716" y="134" fill="#a8a29e" font-size="8" font-family="'Geist', sans-serif" font-style="italic">agent 作用域 = 一个子 Context</text>
+
+  <!-- Bottom: Loader -->
+  <line x1="480" y1="338" x2="480" y2="372" stroke="#57534e" stroke-width="1" marker-end="url(#arrow)"/>
+  <rect x="220" y="376" width="520" height="70" rx="8" fill="rgba(77,107,254,0.06)" stroke="#4d6bfe" stroke-width="1.1"/>
+  <text x="240" y="400" fill="#1c1917" font-size="13" font-weight="600" font-family="'Geist', sans-serif">Loader：把插件树搬进 YAML</text>
+  <text x="240" y="420" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace">EntryTree 条目：id · name · config · group · disabled · inject</text>
+  <text x="240" y="436" fill="#57534e" font-size="9" font-family="'Geist', sans-serif">← dsh 的 cordis.patch.yml 每一行都是这样一个条目</text>
+
+  <!-- Bottom strip: the six concepts -->
+  <line x1="60" y1="480" x2="900" y2="480" stroke="rgba(28,25,23,0.12)" stroke-width="0.8"/>
+  <text x="60" y="502" fill="#57534e" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">SIX CONCEPTS</text>
+  <g transform="translate(60, 512)">
+    <rect width="130" height="30" rx="4" fill="#ffffff" stroke="rgba(28,25,23,0.20)" stroke-width="0.8"/>
+    <text x="65" y="29" fill="#1c1917" font-size="10" font-weight="600" font-family="'Geist', sans-serif">Context</text>
+  </g>
+  <g transform="translate(200, 512)">
+    <rect width="130" height="30" rx="4" fill="#ffffff" stroke="rgba(28,25,23,0.20)" stroke-width="0.8"/>
+    <text x="205" y="29" fill="#1c1917" font-size="10" font-weight="600" font-family="'Geist', sans-serif">Service</text>
+  </g>
+  <g transform="translate(340, 512)">
+    <rect width="130" height="30" rx="4" fill="#ffffff" stroke="rgba(28,25,23,0.20)" stroke-width="0.8"/>
+    <text x="345" y="29" fill="#1c1917" font-size="10" font-weight="600" font-family="'Geist', sans-serif">Plugin</text>
+  </g>
+  <g transform="translate(480, 512)">
+    <rect width="130" height="30" rx="4" fill="#ffffff" stroke="rgba(28,25,23,0.20)" stroke-width="0.8"/>
+    <text x="485" y="29" fill="#1c1917" font-size="10" font-weight="600" font-family="'Geist', sans-serif">Fiber</text>
+  </g>
+  <g transform="translate(620, 512)">
+    <rect width="130" height="30" rx="4" fill="#ffffff" stroke="rgba(28,25,23,0.20)" stroke-width="0.8"/>
+    <text x="625" y="29" fill="#1c1917" font-size="10" font-weight="600" font-family="'Geist', sans-serif">inject</text>
+  </g>
+  <g transform="translate(760, 512)">
+    <rect width="130" height="30" rx="4" fill="#ffffff" stroke="rgba(28,25,23,0.20)" stroke-width="0.8"/>
+    <text x="765" y="29" fill="#1c1917" font-size="10" font-weight="600" font-family="'Geist', sans-serif">dispose</text>
+  </g>
+</svg>

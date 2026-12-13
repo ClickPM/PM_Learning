@@ -1,0 +1,4 @@
+# Image conversion + metadata parsing. Both are already present in the vault
+# .venv; listed here so a fresh environment can reproduce the pipeline.
+Pillow>=10.0.0
+PyYAML>=6.0

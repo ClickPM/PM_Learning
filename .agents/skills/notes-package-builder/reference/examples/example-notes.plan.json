@@ -1,0 +1,222 @@
+{
+  "sourceRoot": "<your-vault>/学习分享",
+  "outputRoot": "/tmp/notes-package",
+  "categories": [
+    { "slug": "pm", "name": "产品经理", "dot": "#2563eb" },
+    { "slug": "deep-dive", "name": "源码拆解", "dot": "#16a34a" },
+    { "slug": "engineering", "name": "代码工程", "dot": "#f9c22e" },
+    { "slug": "frontier", "name": "AI 前沿", "dot": "#8b5cf6" }
+  ],
+  "options": {
+    "localizeExternalImages": true,
+    "maxImageWidth": 1600,
+    "webpQuality": 82,
+    "maxAssetBytes": 4194304,
+    "maxContentBytes": 1048576,
+    "excludeDirNames": ["原始资料", "assets"],
+    "stripFrontmatter": true
+  },
+  "series": [
+    {
+      "slug": "agent-basics",
+      "categorySlug": "pm",
+      "name": "Agent 基础知识",
+      "description": "从能力盘点到综合项目的系统学习路线，含术语表与外部权威资料索引",
+      "sortOrder": 10,
+      "sourceDir": "Agent基础知识",
+      "chapters": [
+        { "kind": "file", "path": "README-学习路线.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "file", "path": "术语表-Agent与Harness核心词汇.md", "slug": "glossary", "label": "术语", "ordinal": 1 },
+        { "kind": "file", "path": "资料索引-外部权威资料清单.md", "slug": "references", "label": "索引", "ordinal": 2 },
+        {
+          "kind": "folders",
+          "folders": "阶段*",
+          "stageRegex": "阶段(\\d+)",
+          "ordinalStart": 10,
+          "slots": [
+            { "glob": "讲义-*.md", "slug": "stage-{stage:02d}-lecture", "label": "S{stage:02d}-讲义" },
+            { "glob": "实践-*.md", "slug": "stage-{stage:02d}-practice", "label": "S{stage:02d}-实践" }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ai-native-engineering",
+      "categorySlug": "pm",
+      "name": "AI native 软件工程教程",
+      "description": "为什么 vibe coding 不可以？AI 时代如何快速学习一项技术",
+      "sortOrder": 20,
+      "sourceDir": "AI native软件工程教程",
+      "chapters": [
+        { "kind": "file", "path": "课程目录AI native软件工程师.md", "slug": "course-outline", "label": "01", "ordinal": 1 },
+        { "kind": "file", "path": "为什么vibe coding不可以？.md", "slug": "why-vibe-coding-fails", "label": "02", "ordinal": 2 },
+        { "kind": "file", "path": "AI 时代，如何快速学习一项技术？.md", "slug": "learning-technology-with-ai", "label": "03", "ordinal": 3 },
+        { "kind": "file", "path": "AI时代最重要的是什么？skills和软件更趋向于开源？.md", "slug": "skills-and-open-source", "label": "04", "ordinal": 4 },
+        { "kind": "file", "path": "如何快速构建一个初始化项目？.md", "slug": "bootstrap-a-project", "label": "05", "ordinal": 5 },
+        { "kind": "file", "path": "工程问题与科学问题的区别？.md", "slug": "engineering-vs-science", "label": "06", "ordinal": 6 },
+        { "kind": "file", "path": "构建一个新系统的设计和思考.md", "slug": "designing-a-new-system", "label": "07", "ordinal": 7 }
+      ]
+    },
+    {
+      "slug": "content-sharing",
+      "categorySlug": "pm",
+      "name": "内容分享",
+      "description": "四大 Agent Harness 对比、Pi 实战、Karpathy 的 LLM-wiki 方法论与我们的实践",
+      "sortOrder": 30,
+      "sourceDir": "内容分享",
+      "chapters": [
+        { "kind": "file", "path": "AI工具订阅方法/AI 工具订阅方法.md", "slug": "ai-tool-subscriptions", "label": "01", "ordinal": 1 },
+        { "kind": "file", "path": "karpathy的LLM-wiki方法论与我们的实践/Karpathy的LLM-Wiki方法论与我们的实践-v3.0.md", "slug": "karpathy-llm-wiki-practice", "label": "02", "ordinal": 2 },
+        { "kind": "file", "path": "pi实战/Pi实战-从最小内核到我们的个性化AI工作站.md", "slug": "pi-practice", "label": "03", "ordinal": 3 },
+        { "kind": "file", "path": "四大Agent Harness对比/四大Agent Harness对比-技术选型、设计思想与构建最佳实践.md", "slug": "agent-harness-comparison", "label": "04", "ordinal": 4 },
+        { "kind": "file", "path": "远程控制自动化开发/远程控制自动化开发-培训分享.md", "slug": "remote-automation-development", "label": "05", "ordinal": 5 },
+        { "kind": "file", "path": "长时间运行Agent与Personal-Agent产品设计/从本地Coding-Agent到长时间运行的Personal-Agent.md", "slug": "long-running-personal-agent", "label": "06", "ordinal": 6 }
+      ]
+    },
+    {
+      "slug": "claude-code-harness",
+      "categorySlug": "deep-dive",
+      "name": "Claude Code Harness",
+      "description": "从混淆源码逆向一个闭源 harness：上下文预算才是架构主线",
+      "sortOrder": 10,
+      "sourceDir": "Claude Code Harness",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 0 }
+      ]
+    },
+    {
+      "slug": "codex-harness",
+      "categorySlug": "deep-dive",
+      "name": "Codex Harness",
+      "description": "102 个 crate 的单二进制：SQEQ 队列、模型判官审批、四套沙箱",
+      "sortOrder": 20,
+      "sourceDir": "Codex Harness",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 0 }
+      ]
+    },
+    {
+      "slug": "deepseek-harness",
+      "categorySlug": "deep-dive",
+      "name": "DeepSeek Harness",
+      "description": "一切皆插件：Cordis 底座、Seam 架构、fail-closed 权限四层防线",
+      "sortOrder": 30,
+      "sourceDir": "DeepSeek Harness",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 0 }
+      ]
+    },
+    {
+      "slug": "pi",
+      "categorySlug": "deep-dive",
+      "name": "Pi",
+      "description": "最小可懂的 Agent 内核：事件驱动、扩展系统、会话分叉",
+      "sortOrder": 40,
+      "sourceDir": "Pi",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 0 }
+      ]
+    },
+    {
+      "slug": "harness-engineering",
+      "categorySlug": "deep-dive",
+      "name": "Harness Engineering",
+      "description": "横向研究报告：四种 harness 哲学对照",
+      "sortOrder": 50,
+      "sourceDir": "Harness Engineering",
+      "chapters": [
+        { "kind": "file", "path": "Harness Engineering 研究报告.md", "slug": "research-report", "label": "研究报告", "ordinal": 0, "pinned": true }
+      ]
+    },
+    {
+      "slug": "zed-agent",
+      "categorySlug": "deep-dive",
+      "name": "Zed Agent",
+      "description": "以协议为中心、原生与外部平权的端侧智能体运行外壳：ACP 协议层、Thread 状态机、三层沙箱防线",
+      "sortOrder": 60,
+      "sourceDir": "Zed Agent",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "file", "path": "Zed Agent 研究摘要.md", "slug": "research-summary", "label": "研究摘要", "ordinal": 1 },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 1 }
+      ]
+    },
+    {
+      "slug": "rust-deep-dive",
+      "categorySlug": "engineering",
+      "name": "Rust 语言圣经",
+      "description": "所有权到 Tokio Mini-Redis：写出可靠高性能 Rust 的完整路径",
+      "sortOrder": 10,
+      "sourceDir": "Rust深度教程",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 0 }
+      ]
+    },
+    {
+      "slug": "typescript-deep-dive",
+      "categorySlug": "engineering",
+      "name": "TypeScript 深度教程",
+      "description": "类型建模、infer、Monorepo 到发布策略的系统深潜",
+      "sortOrder": 20,
+      "sourceDir": "TypeScript深度教程",
+      "chapters": [
+        { "kind": "file", "path": "README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "numbered", "glob": "第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 0 }
+      ]
+    },
+    {
+      "slug": "encore",
+      "categorySlug": "engineering",
+      "name": "Encore",
+      "description": "Encore.ts 研究摘要与 20 章深度教程：声明式后端、自动化基础设施、AI 原生开发",
+      "sortOrder": 30,
+      "sourceDir": "Encore",
+      "chapters": [
+        { "kind": "file", "path": "Encore深度教程/README-教程总览.md", "slug": "readme", "label": "README", "ordinal": 0, "pinned": true },
+        { "kind": "file", "path": "Encore 研究摘要.md", "slug": "research-summary", "label": "研究摘要", "ordinal": 1 },
+        { "kind": "numbered", "glob": "Encore深度教程/第*章-*.md", "slugPattern": "chapter-{n:02d}", "labelPattern": "{n:02d}", "ordinalOffset": 1 }
+      ]
+    },
+    {
+      "slug": "big-tech-blog-archive",
+      "categorySlug": "frontier",
+      "name": "大厂技术博客档案",
+      "description": "Anthropic / OpenAI / DeepMind / LangChain 精选文章中译与要点",
+      "sortOrder": 10,
+      "sourceDir": "AI资料",
+      "requireSourceUrl": true,
+      "chapters": [
+        {
+          "kind": "select",
+          "glob": "**/*.md",
+          "excludeIf": [
+            { "match": "*Original*" },
+            { "match": "*原文*" },
+            { "match": "*Detailed*", "unless": "*Chinese*" }
+          ],
+          "requireFrontmatter": ["source"],
+          "slugStrip": ["-Chinese-\\d{8}$", "-\\d{8}$", "\\s*\\(Chinese Translation\\)$"],
+          "sort": "published-desc",
+          "labelPattern": "{i:03d}",
+          "ordinalStart": 1
+        }
+      ]
+    },
+    {
+      "slug": "ai-blog-index",
+      "categorySlug": "frontier",
+      "name": "AI 技术博客索引",
+      "description": "按公司与日期组织的全量索引，持续增量抓取",
+      "sortOrder": 20,
+      "sourceDir": "AI资料",
+      "chapters": [
+        { "kind": "file", "path": "AI技术博客索引.md", "slug": "index", "label": "索引", "ordinal": 0, "pinned": true }
+      ]
+    }
+  ]
+}

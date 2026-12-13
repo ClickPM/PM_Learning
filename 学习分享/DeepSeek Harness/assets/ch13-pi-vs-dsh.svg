@@ -1,0 +1,61 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#57534e"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4d6bfe"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#fafaf7"/>
+
+  <text x="480" y="40" fill="#1c1917" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">同一道题的两种答案：减法 vs 全插件化</text>
+
+  <!-- Pi side -->
+  <rect x="50" y="70" width="410" height="370" rx="12" fill="rgba(181,82,58,0.05)" stroke="#b5523a" stroke-width="1.6"/>
+  <rect x="66" y="84" width="150" height="18" rx="2" fill="rgba(181,82,58,0.10)" stroke="rgba(181,82,58,0.50)" stroke-width="0.8"/>
+  <text x="141" y="97" fill="#b5523a" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PI · 减法哲学</text>
+  <text x="70" y="130" fill="#1c1917" font-size="14" font-weight="600" font-family="'Geist', sans-serif">不需要的就不构建</text>
+
+  <g font-family="'Geist', sans-serif" font-size="10" fill="#57534e">
+    <text x="70" y="158">核心包：4 个</text>
+    <text x="70" y="180">工具：4 核心 + 3 辅助，固定</text>
+    <text x="70" y="202">子 Agent：刻意不做</text>
+    <text x="70" y="224">权限弹窗：刻意不做（安全表演论）</text>
+    <text x="70" y="246">计划模式：刻意不做（写 plan.md）</text>
+    <text x="70" y="268">系统提示词：静态模板约 90 词</text>
+    <text x="70" y="290">扩展：TS 文件 + 热重载</text>
+    <text x="70" y="312">可读性：核心几百行，能读完</text>
+    <text x="70" y="334">入门门槛：低</text>
+  </g>
+  <rect x="70" y="356" width="370" height="66" rx="6" fill="#ffffff" stroke="rgba(181,82,58,0.35)" stroke-width="1"/>
+  <text x="86" y="380" fill="#1c1917" font-size="11" font-weight="600">问的是：去掉一切能去掉的，</text>
+  <text x="86" y="398" fill="#1c1917" font-size="11" font-weight="600">剩下的最少核心是什么？</text>
+  <text x="86" y="414" fill="#a8a29e" font-size="8" font-style="italic">适合：个人工具 · 快速上手 · 核心可读完</text>
+
+  <!-- dsh side -->
+  <rect x="500" y="70" width="410" height="370" rx="12" fill="rgba(77,107,254,0.05)" stroke="#4d6bfe" stroke-width="1.6"/>
+  <rect x="516" y="84" width="200" height="18" rx="2" fill="rgba(77,107,254,0.12)" stroke="rgba(77,107,254,0.50)" stroke-width="0.8"/>
+  <text x="616" y="97" fill="#4d6bfe" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DSH · 全插件化</text>
+  <text x="520" y="130" fill="#1c1917" font-size="14" font-weight="600" font-family="'Geist', sans-serif">每个决策点都留可替换位置</text>
+
+  <g font-family="'Geist', sans-serif" font-size="10" fill="#57534e">
+    <text x="520" y="158">核心包：185 个 dsh 包 + cordis 底座</text>
+    <text x="520" y="180">工具：27 个（配置决定，可增可减）</text>
+    <text x="520" y="202">子 Agent：四种机制（spawn/fork/workflow/ralph）</text>
+    <text x="520" y="224">权限：沙箱强制 + 审批 + 权限预设</text>
+    <text x="520" y="246">计划模式：plan-mode 软引导</text>
+    <text x="520" y="268">系统提示词：实测装配后 9927 字符</text>
+    <text x="520" y="290">扩展：cordis 插件 + 四层配置 patch</text>
+    <text x="520" y="312">可读性：只读你关心的那个 seam</text>
+    <text x="520" y="334">入门门槛：高（先懂 cordis 和 patch）</text>
+  </g>
+  <rect x="520" y="356" width="370" height="66" rx="6" fill="#ffffff" stroke="rgba(77,107,254,0.35)" stroke-width="1"/>
+  <text x="536" y="380" fill="#1c1917" font-size="11" font-weight="600">问的是：拆开一切能拆开的，</text>
+  <text x="536" y="398" fill="#1c1917" font-size="11" font-weight="600">每个决策点能不能独立演进？</text>
+  <text x="536" y="414" fill="#a8a29e" font-size="8" font-style="italic">适合：平台 · 多形态 · 长期演进</text>
+
+  <!-- bottom verdict -->
+  <rect x="170" y="452" width="620" height="0" fill="none"/>
+  <text x="480" y="470" fill="#a8a29e" font-size="10" font-family="'Geist', sans-serif" text-anchor="middle">两个答案在各自坐标系里都成立 —— 带走的是"对每个决策点的清醒选择"，不是某个具体设计</text>
+</svg>
